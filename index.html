@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Bhondu 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffcad4, #ffd6ff, #cdb4db);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 35px;
+    border-radius: 24px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: pop 0.7s ease;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  input {
+    margin-top: 15px;
+    padding: 10px;
+    width: 85%;
+    border-radius: 12px;
+    border: 2px solid #ffb3c6;
+    outline: none;
+  }
+
+  button {
+    margin-top: 18px;
+    padding: 10px 26px;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 22px;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .cat {
+    font-size: 60px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="card" id="s1">
+  <h1>Hey Bhondu 👀💖</h1>
+  <p>Only one code can unlock this surprise ✨</p>
+  <input id="secret" placeholder="Bhondu Bhoot 😋🧿🫂">
+  <br>
+  <button onclick="unlock()">Unlock 💕</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="s2">
+  <h1>Yeayyy 🥹💗</h1>
+  <p>
+    Okay first of all—  
+    thank you aane unlock krva maate 😌  
+    <br><br>
+    But wait…  
+    aa haju main vastu nathi🥹😌
+  </p>
+  <button onclick="next(2)">Continue 👀</button>
+</div>
+
+<!-- STEP 3 (feelings part 1) -->
+<div class="card hidden" id="s3">
+  <h1>So listen… 💭</h1>
+  <p>
+    Ik hu confess karva ma Jarak bhondu chu but still I want to😌,  
+    but I know one thing FS—  
+    you became the most important person ekdmm ocha time ma
+    <br><br>
+    It happened bcoz of your endless efforts.  
+    Our random eye contacts.  
+    Our sweet moments.  
+    Our random talks.
+    main toh teacher's ay valu moment.
+  </p>
+  <button onclick="next(3)">Next 💗</button>
+</div>
+
+<!-- STEP 4 (feelings part 2) -->
+<div class="card hidden" id="s4">
+  <h1>More truth 🌷</h1>
+  <p>
+    Somewhere between laughing, overthinking, jhagadvanu
+    your care for me and your efforts which are more than I expected,  
+    you became someone I don’t want to lose for my entire life.
+    <br><br>
+    You matter to me—  
+    in a calm, safe, comfort and in real way.
+  </p>
+  <button onclick="next(4)">Okay… 👀</button>
+</div>
+
+<!-- STEP 5 (pause before question) -->
+<div class="card hidden" id="s5">
+  <h1>And now… 💘</h1>
+  <p>
+    Ik the answer of the question which I'm going to ask you but still   
+    feeling of confesion is something different.
+    <br><br>
+    So please sarkho answer select karje 🥺
+  </p>
+  <button onclick="next(5)">I’m ready</button>
+</div>
+
+<!-- STEP 6 (question) -->
+<div class="card hidden" id="s6">
+  <h1>Important Question 💖</h1>
+  <p><strong>Will you be my forever Valentine?</strong></p>
+
+  <button onclick="yes()">YES OFC 😌💕</button>
+  <button onclick="no()">Nayy 👀</button>
+
+  <div id="cat" class="hidden">
+    <div class="cat">😾</div>
+    <p>Nayy nayy nayyyy 😤<br>how dare tu ae nayy select kayru👀. yes ofc select krrrr 😾</p>
+  </div>
+</div>
+
+<!-- STEP 7 (yes celebration) -->
+<div class="card hidden" id="s7">
+  <h1>YEAYYYYY 🥳💖</h1>
+  <p>
+    You have no idea mae atyare ketli khush chu 😭💗  
+    tane ni khbr maru dill atyare nanla baby na jem feel karine nachtu che🥳
+    <br><br>
+    Thank you for choosing me my love🫂
+  </p>
+  <button onclick="next(7)">Last one 🎁</button>
+</div>
+
+<!-- STEP 8 (closing) -->
+<div class="card hidden" id="s8">
+  <h1>Forever Us 💞</h1>
+  <p>
+    This little moment  
+    will always stay special to me.
+    <br><br>
+    Happy Valentine’s Day,  
+    my Bhondu Bhoot 😋🧿🫂 I really love you a lot my love🥺🧿🫂 
+  </p>
+</div>
+
+<script>
+function unlock() {
+  let v = document.getElementById("secret").value.trim();
+  if (v === "Bhondu Bhoot😋🧿🫂") {
+    s1.classList.add("hidden");
+    s2.classList.remove("hidden");
+  } else {
+    alert("Wrong code 😅 Try again carefully!");
+  }
+}
+
+function next(n) {
+  document.getElementById("s"+n).classList.add("hidden");
+  document.getElementById("s"+(n+1)).classList.remove("hidden");
+}
+
+function no() {
+  document.getElementById("cat").classList.remove("hidden");
+}
+
+function yes() {
+  s6.classList.add("hidden");
+  s7.classList.remove("hidden");
+}
+
+// floating hearts
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
